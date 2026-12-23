@@ -3,9 +3,9 @@
 /**
  * Programmatic API of csharp2js.
  *
- * Pipeline status: inputs are loaded and parsed; type checking and code
- * generation are not implemented yet, so a run without other errors ends
- * with an error saying so. The signature and the result shape are the ones
+ * Pipeline status: inputs are loaded, parsed and checked; code generation is
+ * not implemented yet, so a build without other errors ends with an error
+ * saying so. The signature and the result shape are the ones
  * the phases will fill in (see ROADMAP.md).
  */
 
@@ -15,6 +15,7 @@ var SourceFile = require('./source/source-file');
 var DiagnosticBag = require('./diagnostics/diagnostic-bag');
 var Lexer = require('./lexer/lexer');
 var Parser = require('./parser/parser');
+var analyze = require('./semantic/analyze');
 
 /**
  * Reads a file as UTF-8 text (default `readFile` of `compile`), without the
@@ -112,8 +113,9 @@ function compile(options) {
         ast: new Parser(source, tokens, diagnostics).parseCompilationUnit()
       });
     });
-    if (!diagnostics.hasErrors()) {
-      diagnostics.error('type checking and code generation are not implemented yet');
+    // The meaning of a program with syntax errors cannot be judged.
+    if (!diagnostics.hasErrors() && analyze(units, diagnostics) && !options.check) {
+      diagnostics.error('code generation is not implemented yet');
     }
   } catch (err) {
     // The error limit stops the compilation; the fatal error is recorded.

@@ -63,11 +63,11 @@ A thin slice of the whole pipeline, so that real programs run as soon as
 possible. Later phases widen each stage.
 
 - [x] 2.1 Lexer and parser for a class with a static `Main` and method calls.
-- [ ] 2.2 Minimal binding, with errors for unknown names.
+- [x] 2.2 Minimal binding, with errors for unknown names.
 - [ ] 2.3 ES5 output and bundle that calls `Main`; `examples/hello` runs in
   Node.js and in a browser.
 - [ ] 2.4 Local variables, `int`, `string`, `bool`, operators, `if`, loops,
-  static methods.
+  static methods, `Main(string[] args)`.
 - [ ] 2.5 `--verbose` prints the phases and the files written.
 
 ## Phase 3: Lexer and preprocessing directives

@@ -1,0 +1,13 @@
+main.cs:9:13: error: the name 'Consol' does not exist in the current context
+            Consol.WriteLine("Welcome");
+            ^~~~~~
+main.cs:10:21: error: 'System.Console' does not contain a definition for 'WriteLin', or it is not supported yet
+            Console.WriteLin("Welcome");
+                    ^~~~~~~~
+main.cs:11:22: error: argument 1: cannot convert from 'string' to 'int'
+            Cart.Add("three");
+                     ^~~~~~~
+main.cs:12:18: error: 'Shop.Cart.Empty()' is inaccessible due to its protection level
+            Cart.Empty();
+                 ^~~~~
+4 errors generated.

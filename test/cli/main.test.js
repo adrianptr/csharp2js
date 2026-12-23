@@ -93,14 +93,18 @@ test('a file given twice is loaded once', function () {
     ['a.cs', 'b.cs']);
 });
 
-test('reports that the pipeline is not implemented yet', function () {
+test('--check succeeds silently on a valid program', function () {
   var r = runCli(['a.cs', '--check'], { 'a.cs': 'class P { static void Main() {} }\n' });
-  assert.equal(r.code, cli.EXIT_COMPILE_ERROR);
+  assert.equal(r.code, cli.EXIT_SUCCESS);
   assert.equal(r.stdout, '');
-  assert.equal(r.stderr, 'csharp2js: error: type checking and code generation are not ' +
-    'implemented yet\n1 error generated.\n');
-  assert.equal(runCli(['a.cs', '--check', '--quiet'], { 'a.cs': '' }).stderr,
-    'csharp2js: error: type checking and code generation are not implemented yet\n');
+  assert.equal(r.stderr, '');
+});
+
+test('reports that code generation is not implemented yet', function () {
+  var r = runCli(['a.cs', '-o', 'a.js'], { 'a.cs': 'class P { static void Main() {} }\n' });
+  assert.equal(r.code, cli.EXIT_COMPILE_ERROR);
+  assert.equal(r.stderr, 'csharp2js: error: code generation is not implemented yet\n' +
+    '1 error generated.\n');
 });
 
 test('stops after --error-limit errors', function () {
