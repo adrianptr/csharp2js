@@ -17,7 +17,7 @@ Legend: `[x]` done, `[ ]` to do
 | -- | ----------------------------------------- | ----------- |
 | 0  | Project setup                             | Done        |
 | 1  | Scope definition                          | Done        |
-| 2  | First runnable program                    | Not started |
+| 2  | First runnable program                    | In progress |
 | 3  | Lexer and preprocessing directives        | Not started |
 | 4  | Parser and AST                            | Not started |
 | 5  | Semantic analysis                         | Not started |
@@ -62,7 +62,7 @@ The results are in [Design decisions](#design-decisions).
 A thin slice of the whole pipeline, so that real programs run as soon as
 possible. Later phases widen each stage.
 
-- [ ] 2.1 Lexer and parser for a class with a static `Main` and method calls.
+- [x] 2.1 Lexer and parser for a class with a static `Main` and method calls.
 - [ ] 2.2 Minimal binding, with errors for unknown names.
 - [ ] 2.3 ES5 output and bundle that calls `Main`; `examples/hello` runs in
   Node.js and in a browser.
@@ -74,6 +74,7 @@ possible. Later phases widen each stage.
 
 - [ ] Every token of C# 7.3, including verbatim and interpolated strings, digit
   separators and binary literals.
+- [ ] Identifiers: Unicode classes and `\u` escapes.
 - [ ] `#if`, `#elif`, `#else`, `#endif`, `#define`, `#undef`, with `-D` and `-U`.
 - [ ] `#region`, `#error`, `#warning`, `#line`, `#pragma`.
 

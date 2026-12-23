@@ -3,8 +3,8 @@
 **csharp2js** is a command-line transpiler that turns C# source code into a
 single, self-contained JavaScript bundle targeting **ES5** or **ES6**.
 
-> **Status: early development.** The command line runs and checks its options,
-> but no C# code is compiled yet. See [`ROADMAP.md`](ROADMAP.md) for the
+> **Status: early development.** Simple programs are parsed and their syntax is
+> checked, but no JavaScript is generated yet. See [`ROADMAP.md`](ROADMAP.md) for the
 > progress and the planned work.
 
 ## Goals

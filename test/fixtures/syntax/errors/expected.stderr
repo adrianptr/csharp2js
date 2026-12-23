@@ -1,0 +1,13 @@
+main.cs:9:27: error: unterminated string literal
+        Console.WriteLine("last);
+                          ^~~~~~~
+main.cs:7:35: error: ';' expected
+        Console.WriteLine("first")
+                                  ^
+main.cs:8:27: error: expression expected
+        Console.WriteLine(;
+                          ^
+main.cs:9:34: error: ')' expected
+        Console.WriteLine("last);
+                                 ^
+4 errors generated.

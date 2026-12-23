@@ -3,16 +3,18 @@
 /**
  * Programmatic API of csharp2js.
  *
- * Pipeline status: inputs are loaded; the compilation phases
- * are not implemented yet, so a run without other errors ends with an error
- * saying so. The signature and the result shape are the ones the phases
- * will fill in (see ROADMAP.md).
+ * Pipeline status: inputs are loaded and parsed; type checking and code
+ * generation are not implemented yet, so a run without other errors ends
+ * with an error saying so. The signature and the result shape are the ones
+ * the phases will fill in (see ROADMAP.md).
  */
 
 var fs = require('fs');
 var path = require('path');
 var SourceFile = require('./source/source-file');
 var DiagnosticBag = require('./diagnostics/diagnostic-bag');
+var Lexer = require('./lexer/lexer');
+var Parser = require('./parser/parser');
 
 /**
  * Reads a file as UTF-8 text (default `readFile` of `compile`), without the
@@ -86,7 +88,9 @@ function loadSources(options, diagnostics, sources) {
  *   sources without touching the disk.
  * @returns {{success: boolean, diagnostics: DiagnosticBag,
  *   sources: Array.<SourceFile>,
+ *   units: Array.<{source: SourceFile, ast: Object}>,
  *   files: Array.<{path: ?string, contents: string}>}}
+ *   `units` holds the syntax tree of each file.
  *   `files` lists the outputs to write (none with `check`); a null path
  *   means standard output.
  */
@@ -97,11 +101,19 @@ function compile(options) {
     errorLimit: typeof options.errorLimit === 'number' ? options.errorLimit : 0
   });
   var sources = [];
+  var units = [];
 
   try {
     loadSources(options, diagnostics, sources);
+    sources.forEach(function (source) {
+      var tokens = new Lexer(source, diagnostics).tokenize();
+      units.push({
+        source: source,
+        ast: new Parser(source, tokens, diagnostics).parseCompilationUnit()
+      });
+    });
     if (!diagnostics.hasErrors()) {
-      diagnostics.error('compilation is not implemented yet');
+      diagnostics.error('type checking and code generation are not implemented yet');
     }
   } catch (err) {
     // The error limit stops the compilation; the fatal error is recorded.
@@ -114,6 +126,7 @@ function compile(options) {
     success: !diagnostics.hasErrors(),
     diagnostics: diagnostics,
     sources: sources,
+    units: units,
     files: []
   };
 }
