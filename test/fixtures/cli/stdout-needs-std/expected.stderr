@@ -1,0 +1,2 @@
+csharp2js: error: when writing to standard output the standard library needs '--std-out <file>' or '--embed-std'
+Try 'csharp2js --help' for more information.

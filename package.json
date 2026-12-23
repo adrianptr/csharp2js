@@ -1,0 +1,44 @@
+{
+  "name": "csharp2js",
+  "version": "0.0.0",
+  "description": "Command-line transpiler from C# to a self-contained ES5/ES6 JavaScript bundle.",
+  "keywords": [
+    "c#",
+    "csharp",
+    "transpiler",
+    "compiler",
+    "javascript",
+    "es5",
+    "es6",
+    "source-map"
+  ],
+  "license": "GPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adrianptr/csharp2js.git"
+  },
+  "homepage": "https://github.com/adrianptr/csharp2js#readme",
+  "bugs": {
+    "url": "https://github.com/adrianptr/csharp2js/issues"
+  },
+  "main": "src/index.js",
+  "bin": {
+    "csharp2js": "bin/csharp2js.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/run.js",
+    "prepublishOnly": "npm test"
+  },
+  "engines": {
+    "node": ">=0.10"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
