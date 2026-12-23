@@ -16,7 +16,7 @@ Legend: `[x]` done, `[ ]` to do
 | #  | Phase                                     | Status      |
 | -- | ----------------------------------------- | ----------- |
 | 0  | Project setup                             | Done        |
-| 1  | Scope definition                          | In progress |
+| 1  | Scope definition                          | Done        |
 | 2  | First runnable program                    | Not started |
 | 3  | Lexer and preprocessing directives        | Not started |
 | 4  | Parser and AST                            | Not started |
@@ -35,28 +35,27 @@ Legend: `[x]` done, `[ ]` to do
 ## Phase 0: Project setup
 
 - [x] `AGENTS.md`, translated into English.
-- [x] GPL-3.0 `LICENSE`, identical to that of cpp2js.
+- [x] GPL-3.0 `LICENSE`.
 - [x] `README.md` and `ROADMAP.md`.
 - [x] `package.json` with the foundations for npm: `bin`, `files`, `engines`,
   tests run before publishing.
-- [x] Runnable command line with the flags of cpp2js, `--help` and `--version`.
+- [x] Runnable command line with every flag, `--help` and `--version`.
 - [x] Loading of the input files.
-- [x] Diagnostics, source positions, test runner, fixtures and ES5 check,
-  adapted from cpp2js.
+- [x] Diagnostics, source positions, test runner, fixtures and ES5 check.
 
 ## Phase 1: Scope definition
 
-Decisions to take with the project owner.
+The results are in [Design decisions](#design-decisions).
 
 - [x] Reference version: C# 7.3.
-- [x] `-I` removed.
-- [ ] Subset of C# 7.3 supported first.
-- [ ] Confirm the meaning of `--exports` for C#.
-- [ ] Numeric semantics: `int` overflow, `checked`, `long`, `decimal`.
-- [ ] `string` and `char` representation.
-- [ ] `struct` copy semantics.
-- [ ] Private and protected members in the output.
-- [ ] Base classes of .NET to provide first.
+- [x] Subset supported first.
+- [x] Meaning of `-D` and `--exports`.
+- [x] Numeric semantics: `int` overflow, `checked`, `long`, `decimal`.
+- [x] Runtime errors: null references, array bounds, casts.
+- [x] `string` and `char` representation.
+- [x] `struct` copy semantics.
+- [x] Private and protected members in the output.
+- [x] Base classes of .NET to provide first.
 
 ## Phase 2: First runnable program
 
@@ -107,18 +106,22 @@ possible. Later phases widen each stage.
 - [ ] Properties, indexers, events, delegates, lambdas.
 - [ ] Structs, boxing, `ref` and `out`.
 - [ ] Numeric semantics.
-- [ ] Exceptions, `using` statements, `foreach`, `switch`.
+- [ ] Private and protected members under obfuscated names.
+- [ ] Exceptions, including native JavaScript errors in `catch`, `using` statements, `foreach`, `switch`.
 - [ ] ES5 and ES6 emitters.
 - [ ] `--exports`, `--platform`, `--embed-std` and `--std-out`.
 
 ## Phase 7: Runtime and base class library
 
-- [ ] Type information: `is`, `as`, `typeof`, casts.
+- [ ] Type information: `is`, `as`, `typeof`.
+- [ ] Exact `long`, `ulong` and `decimal`.
 - [ ] `Object`, `String`, `Char`, numeric types, `Math`, `Convert`, formatting.
 - [ ] `Console` for each platform.
 - [ ] Arrays, `List<T>`, `Dictionary<TKey, TValue>`, `HashSet<T>`, `Queue<T>`,
   `Stack<T>`.
-- [ ] `StringBuilder`, `DateTime`, `TimeSpan`, `Random`, exceptions.
+- [ ] Exceptions.
+- [ ] `StringBuilder`, `DateTime`, `TimeSpan`, `Random`, `Stopwatch`.
+- [ ] `Regex`, `Path`, `File`, `HttpClient`, where the platform allows them.
 - [ ] Only the parts that a program uses are written.
 
 ## Phase 8: Advanced language features
@@ -168,15 +171,43 @@ development.
 
 ## Design decisions
 
-- **Same base as cpp2js**: the transpiler is written in ES5 with no
-  dependencies, and the command line, the diagnostics and the test tools come
-  from cpp2js, which has the same license.
-- **Reference version C# 7.3** (owner's choice): the language of .NET Framework.
-  Later syntax, such as records and switch expressions, is out of scope.
-- **No `-I`** (owner's choice): C# has no `#include`, so the flag of cpp2js has no
-  equivalent.
+"Owner" marks the choices of the project owner; "default" marks those taken by
+the developer, which the owner can still change.
+
+- **Implementation** (owner): the transpiler is written in ES5 and has no
+  dependencies.
+- **Reference version C# 7.3** (owner): the language of .NET Framework. Later
+  syntax, such as records and switch expressions, is out of scope.
+- **Integers as in C#** (owner): 32-bit overflow, integer division, narrowing
+  conversions and `checked` give the results of .NET.
+- **`long`, `ulong` and `decimal` are exact** (owner): JavaScript ES5 has no such
+  types, so the runtime emulates them. Only programs that use them pay the cost.
+- **Translation only, no added checks** (owner): the output has no tests for null
+  references, array bounds or casts. Consequences to document for users:
+  - using a null reference raises the `TypeError` of JavaScript;
+  - reading outside an array gives `undefined`, and writing extends the array;
+  - an invalid cast `(T)value` goes unnoticed; `is` and `as` still test the type;
+  - dividing an `int` by zero gives 0.
+- **Exceptions** (default): `throw` and `catch` work as written. `catch` without a
+  type and `catch (Exception)` also catch native JavaScript errors.
+- **Private and protected members** (owner): non-enumerable properties with
+  obfuscated names generated at every build.
+- **`--exports` applies to `[JSExport]` methods** (owner): the attribute .NET
+  already uses to expose methods to JavaScript.
 - **`-D` takes no value**: C# conditional symbols are only defined or not.
-- **`--exports` applies to `[JSExport]`**: the attribute .NET already uses to
-  expose methods to JavaScript. To be confirmed in Phase 1.
-- **First runnable program before the full front end** (Phase 2): unlike cpp2js,
-  a thin slice of every stage comes first, so the project can be tried early.
+- **Strings** (default): a `string` is a JavaScript string, UTF-16 in both
+  languages. A `char` is a number at run time; its static type tells it apart.
+- **Structs** (default): copied by value on assignment, argument passing and
+  return, as the language requires; copies known to be useless are skipped.
+- **First subset** (owner): classes, interfaces, inheritance and properties,
+  then generics, delegates and lambdas.
+- **Order of the base classes** (left to the developer by the owner):
+  1. `Console`, `String`, `Math` and the numeric types;
+  2. exceptions, arrays, `List<T>`, `Dictionary<TKey, TValue>` and the other
+     collections;
+  3. `StringBuilder`, formatting, `Convert`;
+  4. `DateTime`, `TimeSpan`, `Random`, `Stopwatch`;
+  5. `Task` and LINQ, with the language features that need them (Phase 8);
+  6. `Regex`, `Path`, `File` and `HttpClient`, where the platform allows them.
+- **First runnable program before the full front end** (Phase 2): a thin slice of
+  every stage comes first, so the project can be tried early.

@@ -16,9 +16,9 @@ AI agents must not modify this file without prior authorization or explicit cons
 
 The project roadmap is included, described and tracked in the ROADMAP.md file. Work proceeds in prerequisite order and no item is left pending. If we need real-world tests in the field or on real hardware, we propose them in a list at the end. Before the final real-world tests, we plan a phase to evaluate any limits that may emerge during development.
 
-Based on the cpp2js repo, this project is its analogue but for C# source code; the CLI flags must be the same (as far as possible) as those of cpp2js.
+This project is a command-line transpiler for C# source code; its behavior is controlled through CLI flags.
 
-Create a GPL-3.0 license in the same way as cpp2js, taking the copyright data from there as well.
+The project is released under the GPL-3.0 license.
 
 ## Repository
 
@@ -30,4 +30,4 @@ The project must be runnable as soon as possible so that tests can be carried ou
 
 ## Distribution
 
-Same as cpp2js; lay the foundations for publishing on npm in the future.
+Lay the foundations for publishing on npm in the future.
